@@ -214,6 +214,7 @@
       text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.12);
       transition: all 0.25s ease;
+      cursor: pointer;
     }
 
     .btn-secondary:hover {
@@ -816,47 +817,58 @@
 
   <section class="brief-section" id="order">
     <div style="text-align: center;">
-      <h2 style="font-family: 'Unbounded', sans-serif; font-size: 26px; margin-bottom: 8px;">СОБРАТЬ ЗАЯВКУ НА РОЛИК</h2>
-      <p style="color: var(--text-secondary); font-size: 15px;">Выберите нишу и задачу — сайт автоматически сформирует готовое сообщение для отправки</p>
+      <h2 style="font-family: 'Unbounded', sans-serif; font-size: 26px; margin-bottom: 10px;">СОБРАТЬ ЗАЯВКУ НА РОЛИК</h2>
+      <p style="color: var(--text-secondary); font-size: 15px;">Работаю в долгую с таргетологами, агентствами и бизнесом: разовые ролики и пакеты от 4 роликов в месяц. Общение в переписке, без лишних созвонов.</p>
     </div>
 
-    <div class="brief-form">
+    <form class="brief-form" action="https://formsubmit.co/romanpekov@mail.ru" method="POST">
+      <input type="hidden" name="_subject" value="Новая заявка на ролик — NEURO.VISION">
+      <input type="hidden" name="_next" value="https://romapek01-eng.github.io/portfolio/">
+      <input type="hidden" name="_template" value="table">
+
       <div class="form-group">
         <label>Ваша сфера бизнеса</label>
-        <select id="nicheSelect">
+        <select id="nicheSelect" name="Сфера бизнеса">
           <option value="Парикмахерская / Салон красоты">Парикмахерская / Салон красоты</option>
           <option value="Магазин одежды и аксессуаров">Магазин одежды и аксессуаров</option>
           <option value="Охранные системы / Видеонаблюдение">Охранные системы / Видеонаблюдение</option>
           <option value="Автосервис / Детейлинг / Мойка">Автосервис / Детейлинг / Мойка</option>
           <option value="Обувной бренд / Мастерская">Обувной бренд / Мастерская</option>
           <option value="Кофейня / Ресторан / Кафе">Кофейня / Ресторан / Кафе</option>
+          <option value="Таргет / Агентство (ищу подрядчика)">Таргет / Агентство (ищу подрядчика на постоянку)</option>
           <option value="Другая ниша (укажу в комментарии)">Другая ниша (укажу в комментарии)</option>
         </select>
       </div>
 
       <div class="form-group">
         <label>Хронометраж и формат</label>
-        <select id="durationSelect">
+        <select id="durationSelect" name="Формат и объём">
+          <option value="Пакет от 4 роликов в месяц (регулярный трафик)">Пакет от 4 роликов в месяц (регулярный трафик)</option>
           <option value="Динамичный ролик 13–15 сек (9:16 Shorts/Reels)">Динамичный ролик 13–15 сек (9:16 Shorts / Reels)</option>
           <option value="Сюжетный ролик 20–30 сек (9:16 + звук)">Сюжетный ролик 20–30 сек (9:16 + саунд-дизайн)</option>
-          <option value="Серия из 3–5 роликов под ключ">Серия из 3–5 роликов для регулярного трафика</option>
         </select>
       </div>
 
       <div class="form-group">
+        <label>Куда вам ответить? (ссылка на ВК, почта или телефон) *</label>
+        <input id="contactInput" type="text" name="Контакт клиента" required placeholder="Например: vk.com/id12345 или ваша почта">
+      </div>
+
+      <div class="form-group">
         <label>Какую главную эмоцию или деталь важно показать?</label>
-        <textarea id="detailsInput" rows="3" placeholder="Например: хотим передать атмосферу вечернего барбершопа, блеск лезвий и уверенный взгляд клиента..."></textarea>
+        <textarea id="detailsInput" name="Задача и акценты" rows="3" placeholder="Например: хотим передать атмосферу вечернего барбершопа, блеск лезвий и уверенный взгляд клиента..."></textarea>
       </div>
 
       <div class="brief-actions">
-        <button type="button" class="btn-submit" onclick="copyBrief()">Скопировать готовый бриф и написать</button>
+        <button type="submit" class="btn-submit">Отправить заявку на почту</button>
+        <button type="button" class="btn-secondary" onclick="copyBrief()">Скопировать бриф для ВК</button>
       </div>
       <div id="copyStatus" class="copy-status">✅ Текст заявки скопирован в буфер обмена! Вставьте его в личные сообщения.</div>
-    </div>
+    </form>
   </section>
 
   <footer>
-    <p>© 2026 NEURO.VISION — Коммерческий AI-видеопродакшн. Все права защищены.</p>
+    <p>© 2026 NEURO.VISION — Коммерческий AI-видеопродакшн. Почта для связи: romanpekov@mail.ru</p>
   </footer>
 
   <script>
@@ -882,9 +894,10 @@
     function copyBrief() {
       const niche = document.getElementById('nicheSelect').value;
       const duration = document.getElementById('durationSelect').value;
+      const contact = document.getElementById('contactInput').value || 'не указан';
       const details = document.getElementById('detailsInput').value || 'Обсудим идеи в диалоге';
       
-      const message = `Привет! Хочу заказать продающий видеоролик.\n• Ниша: ${niche}\n• Формат: ${duration}\n• Задача и акценты: ${details}`;
+      const message = `Привет! Хочу заказать продающий видеоролик.\n• Ниша: ${niche}\n• Формат: ${duration}\n• Контакт: ${contact}\n• Задача и акценты: ${details}`;
       
       navigator.clipboard.writeText(message).then(() => {
         const status = document.getElementById('copyStatus');
